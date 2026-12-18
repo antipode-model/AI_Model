@@ -1,0 +1,48 @@
+{
+  "_comment": "各模組預設模型（routing）與可選模型清單。模型名稱依你的 API 服務填寫；部分端點只接受小寫名稱，程式會自動轉換（MODEL_NAME_LOWER=0 可關閉）。改完存檔即生效，不用重啟。",
+  "routing": {
+    "site": "Llama-3.3-70B-Instruct",
+    "seo": "Llama-3.3-70B-Instruct",
+    "edu": "Gemma-3-TAIDE-12b-Chat-2602",
+    "industry": "gpt-oss-120b",
+    "kb_faq": "gemma-4-31B-it",
+    "chat": "gemma-4-31B-it"
+  },
+  "models": [
+    {
+      "id": "Llama-3.3-70B-Instruct",
+      "label": "Llama-3.3-70B-Instruct",
+      "group": "可用"
+    },
+    {
+      "id": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+      "label": "Llama-4-Maverick-17B-128E-Instruct-FP8",
+      "group": "可用"
+    },
+    {
+      "id": "gemma-4-31B-it",
+      "label": "gemma-4-31B-it",
+      "group": "可用"
+    },
+    {
+      "id": "gemma-4-26B-A4B-it",
+      "label": "gemma-4-26B-A4B-it",
+      "group": "可用"
+    },
+    {
+      "id": "Gemma-3-TAIDE-12b-Chat-2602",
+      "label": "Gemma-3-TAIDE-12b-Chat-2602",
+      "group": "可用"
+    },
+    {
+      "id": "gpt-oss-120b",
+      "label": "gpt-oss-120b",
+      "group": "可用"
+    },
+    {
+      "id": "Mistral-Large-3-675B-Instruct-2512",
+      "label": "Mistral-Large-3-675B-Instruct-2512",
+      "group": "可用"
+    }
+  ]
+}

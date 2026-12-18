@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "_說明": [
+    "規劃頁（/planner）的勾選功能與『基礎模板』判斷規則。",
+    "VPS 上實際生效的是 data/planner_routes.json（第一次啟動自動從這份複製；安裝包裡的 version 較新時會自動更新，舊檔備份成 planner_routes.bak.json）。改完存檔即生效，不用重啟。",
+    "features：前台的勾選欄位。id 用英文且不要改；label 是前台文字（不可出現外掛名稱、明確行業字眼）；internal 只在後台顯示。",
+    "regulated_keywords：使用者填的行業包含其中任一字詞，就套用基礎模板（首頁／商城／活動日曆／我的商店後台）。基礎模板已內含 products、booking、social、cart，其餘勾選的功能在後台記為『加購功能』。",
+    "多渠道浮動客服（右下角）、常見問題、SDG 頁尾、我的商店後台（含教材生成示範）每份藍圖都會出現，不用勾選。"
+  ],
+  "features": [
+    {
+      "id": "products",
+      "label": "精選商品展示",
+      "internal": "首頁商品展示（3 項）"
+    },
+    {
+      "id": "booking",
+      "label": "24 小時線上預約日曆",
+      "internal": "活動日曆"
+    },
+    {
+      "id": "social",
+      "label": "社群動態自動同步牆",
+      "internal": "FB 動態牆"
+    },
+    {
+      "id": "cart",
+      "label": "購物車／線上商城",
+      "internal": "商城＋購物車"
+    },
+    {
+      "id": "form",
+      "label": "聯絡／詢價表單",
+      "internal": "聯絡表單"
+    },
+    {
+      "id": "newsletter",
+      "label": "電子報訂閱",
+      "internal": "電子報"
+    }
+  ],
+  "templates": [],
+  "default_set": "",
+  "regulated_keywords": [
+    "保健",
+    "健康食品",
+    "醫療器材"
+  ]
+}

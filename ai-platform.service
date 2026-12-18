@@ -1,0 +1,12 @@
+[Unit]
+Description=AI Digital Empowerment Platform
+After=network.target
+
+[Service]
+WorkingDirectory=/root/ai-platform
+EnvironmentFile=/root/ai-platform/.env
+ExecStart=/root/ai-platform/venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>架站企劃師｜對蹠點</title>
+<style>
+  :root { --brand:#2b5fd9; --ink:#1d2433; --mute:#6b7385; --line:#e3e7ef; --bg:#f6f8fc; --p1:#2b5fd9; --p2:#6b8de3; --p3:#dbe4fb; --p4:#14213d; --p5:#f5f7fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:20px 16px 60px; }
+  h1 { font-size:22px; margin:6px 0 4px; }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:14px; }
+  .step { font-size:13px; color:var(--brand); font-weight:700; margin-bottom:6px; }
+  label { display:block; font-size:13px; color:var(--mute); margin:10px 0 4px; }
+  input[type=text], textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; }
+  textarea { min-height:76px; resize:vertical; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font:inherit; font-size:14px; cursor:pointer; }
+  .chip.on { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .tone { display:flex; align-items:center; gap:8px; }
+  .sw { display:inline-flex; } .sw i { width:12px; height:16px; display:block; }
+  .sw i:first-child { border-radius:4px 0 0 4px; } .sw i:last-child { border-radius:0 4px 4px 0; }
+  .checks label { display:flex; align-items:center; gap:8px; color:var(--ink); font-size:15px; margin:8px 0; }
+  .checks input { width:18px; height:18px; }
+  button.go { width:100%; padding:14px; border:0; border-radius:12px; background:var(--brand); color:#fff; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+  button.go:disabled { opacity:.6; cursor:wait; }
+  .msg { margin:10px 0; font-size:14px; } .err { color:#c0392b; } .ok { color:#1e8e5a; }
+  .hidden { display:none; }
+  .pal { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  .pal div { flex:1 1 110px; min-width:100px; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:12px; }
+  .pal b { display:block; height:44px; } .pal span { display:block; padding:5px 8px; color:var(--mute); }
+  .tag { font-size:11px; background:var(--p3); color:var(--p4); padding:1px 7px; border-radius:6px; }
+  .cta { display:block; text-align:center; background:#06c755; color:#fff; padding:14px; border-radius:12px; text-decoration:none; font-weight:700; margin-top:12px; }
+  .refbox { font-size:15px; } .refbox b { font-size:20px; letter-spacing:2px; color:var(--p1); }
+  .row2f { display:grid; grid-template-columns:1fr 2fr; gap:10px; } .req { color:#c2410c; }
+  select { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; }
+  .qrov { position:fixed; inset:0; z-index:1000; background:rgba(15,20,30,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .qrbox { background:#fff; border-radius:16px; max-width:420px; width:100%; padding:22px; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,.3); }
+  .qrbox h3 { margin:0 0 6px; font-size:18px; } .qrbox svg { width:220px; height:220px; margin:10px auto; display:block; }
+  .qrbox .qmsg { text-align:left; background:#f3f4f6; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.6; margin:8px 0; }
+  .qrbox button { border:0; border-radius:10px; padding:9px 16px; font:inherit; cursor:pointer; margin:4px; }
+  .qrbox .copy { background:#06C755; color:#fff; } .qrbox .x { background:#e5e7eb; }
+  .imgov { position:fixed; inset:0; z-index:1000; background:#141a24; display:flex; flex-direction:column; }
+  .imgov-h { display:flex; align-items:center; gap:10px; padding:12px 14px; color:#fff; font-size:14px; }
+  .imgov-h button { margin-left:auto; flex:none; border:0; border-radius:8px; padding:8px 12px; font:inherit; background:#fff; color:#1d2433; }
+  .imgov-b { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:0 12px 30px; }
+  .imgov-b img { display:block; width:100%; height:auto; border-radius:6px; margin-bottom:6px; -webkit-touch-callout:default; }
+  .imgov-t { color:#fff; font-weight:700; margin:14px 0 6px; } .imgov .note { color:#cfd5df; }
+  .cta.dl { width:100%; border:2px solid var(--p1); background:#fff; color:var(--p1); font:inherit; font-weight:700; cursor:pointer; }
+  .sdgs { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:6px; }
+  .sdgs button { border:3px solid transparent; border-radius:6px; color:#fff; font:inherit; font-size:12px; text-align:left; padding:6px 7px; min-height:60px; cursor:pointer; opacity:.55; line-height:1.3; }
+  .sdgs button b { display:block; font-size:18px; }
+  .sdgs button.on { opacity:1; border-color:#1d2433; }
+  .seo { border:1px solid var(--line); border-radius:10px; padding:12px 14px; font-family:arial,sans-serif; }
+  .seo .u { color:#202124; font-size:13px; } .seo .t { color:#1a0dab; font-size:19px; margin:2px 0; } .seo .d { color:#4d5156; font-size:14px; }
+  .unit { border-left:3px solid var(--brand); padding:4px 12px; margin:10px 0; } .unit small { color:var(--mute); display:block; } .unit ul { margin:4px 0; padding-left:18px; font-size:14px; }
+  .cta.alt { background:#fff; color:#06c755; border:2px solid #06c755; }
+  .note { font-size:12px; color:var(--mute); }
+
+  .browser { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 6px 24px rgba(20,33,61,.12); }
+  .browser .bar { background:#eef1f6; padding:8px 12px; display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--line); }
+  .browser .bar i { width:9px; height:9px; border-radius:50%; background:#cfd5e0; display:block; }
+  .browser .bar span { margin-left:8px; font-size:12px; color:var(--mute); background:#fff; border-radius:6px; padding:2px 10px; flex:1; max-width:300px; }
+  .browser { position:relative; }
+  .browser .view { max-height:78vh; overflow-y:auto; overflow-x:hidden; position:relative; }
+  .mk { position:absolute; left:0; top:0; transform-origin:0 0; font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif; }
+  .mk > div { position:absolute; box-sizing:border-box; overflow:hidden; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="ttl">對蹠點 架站企劃師</h1>
+  <p class="sub">回答幾個簡單問題，3 分鐘內為你的行業規劃網站藍圖：配色、各頁文案、常見問題、線上客服與教材示範。</p>
+
+  <div class="card">
+    <div class="step" id="step1">STEP 1　你的行業與風格</div>
+    <div id="indbox"><label>行業別（可直接點選，或自己輸入）</label>
+    <div class="chips" id="ind"></div>
+    <input type="text" id="industry" placeholder="例：生活選物、民宿、補習班…" style="margin-top:8px"></div>
+    <label>期望的品牌色調</label>
+    <div class="chips" id="tone"></div>
+  </div>
+
+  <div class="card">
+    <div class="step">STEP 2　公司現況</div>
+    <div class="row2f"><div><label>縣市 <span class="req">*</span></label><select id="city"><option value="">請選擇縣市</option></select></div>
+    <div><label>店名 <span class="req">*</span></label><input type="text" id="company" placeholder="例：晴禾生活館"></div></div>
+    <label id="usplbl">主打商品或服務特色</label><textarea id="usp" placeholder="例：在地經營三代、手作品質、提供一對一諮詢"></textarea>
+    <label>營業時間</label><input type="text" id="hours" placeholder="例：週一至週六 9:00–19:00">
+  </div>
+
+  <div class="card">
+    <div class="step">STEP 3　想要的功能</div>
+    <div class="checks" id="feat">
+      <label><input type="checkbox" value="products"> 精選商品展示</label>
+      <label><input type="checkbox" value="booking"> 24 小時線上預約日曆</label>
+      <label><input type="checkbox" value="social"> 社群動態自動同步牆</label>
+      <label><input type="checkbox" value="cart"> 購物車／線上商城</label>
+      <label><input type="checkbox" value="form"> 聯絡／詢價表單</label>
+      <label><input type="checkbox" value="newsletter"> 電子報訂閱</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step">STEP 4　永續發展目標（可不選）</div>
+    <div class="note" style="margin-bottom:8px">你的網站與哪些聯合國永續發展目標（SDGs）有關？最多選 6 個；不選的話系統會依你的行業建議，沒有明確關聯就不顯示。</div>
+    <div class="sdgs" id="sdg"></div>
+  </div>
+
+  <button class="go" id="go">立即生成專屬網站藍圖</button>
+  <div class="msg" id="msg"></div>
+  <div id="quota" class="note"></div>
+  <div id="out"></div>
+  <p class="note" style="margin-top:24px">內容為系統提供的規劃建議與版面示意（價格為建議值、顧客回饋請換成真實內容），實際內容將由專人與你確認後調整。</p>
+</div>
+
+<script src="/static/mockpage.js"></script>
+<script src="/static/sitemock.js"></script>
+<script src="/static/qr.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INDUSTRIES = ['在地小農／伴手禮', '商標／會計／律師顧問', '美業／課程'];
+const TONES = {'溫暖大地':["#8B5E3C", "#C58B5B", "#5B7553", "#3B2A1E", "#FBF6EE"], '商務藏青':["#2B4C7E", "#8FA3BF", "#C9A227", "#14213D", "#F5F7FA"], '科技藍':["#0B5FFF", "#7FDBFF", "#1E90FF", "#0A2540", "#F2F8FF"], '精品美學':["#B08D57", "#E8DCCB", "#8C6F6F", "#2B2B2B", "#FAF8F5"]};
+let tone = '溫暖大地', CFG = {line_login:false, oa_id:'@your_line_oa', limit:2}, SDGSEL = [];
+
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+let deviceId = store('pl_dev') || (Math.random().toString(36).slice(2) + Date.now().toString(36)); store('pl_dev', deviceId);
+let token = store('pl_tok') || '';
+// Embedded in the admin page: send the admin password so generation is not limited.
+const STAFF = (() => { try { return window.top !== window ? (sessionStorage.getItem('pw') || '') : ''; } catch (e) { return ''; } })();
+
+// coming back from LINE login (#tok=…&ref=…&act=…&f=…&p=…) or opening a shared blueprint link (#view=…)
+let RET = null, VIEW = '', LOGIN_TIP = '';
+(function () {
+  const h = location.hash;
+  if (h.startsWith('#err=')) { history.replaceState(null, '', location.pathname); setTimeout(() => $('msg').innerHTML = '<span class="err">LINE 登入沒有成功，請再試一次</span>', 0); return; }
+  const q = new URLSearchParams(h.slice(1));
+  if (q.get('tok')) { token = q.get('tok'); store('pl_tok', token); RET = {ref: q.get('ref') || '', act: q.get('act') || '', f: q.get('f') || '', p: q.get('p') || ''}; }
+  if (q.get('view')) VIEW = q.get('view');
+  if (q.get('tok') || q.get('view')) history.replaceState(null, '', location.pathname);
+})();
+const CITIES = ['基隆市', '臺北市', '新北市', '桃園市', '新竹市', '新竹縣', '苗栗縣', '臺中市', '彰化縣', '南投縣', '雲林縣', '嘉義市', '嘉義縣', '臺南市', '高雄市', '屏東縣', '宜蘭縣', '花蓮縣', '臺東縣', '澎湖縣', '金門縣', '連江縣'];
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+function lineText(res) {
+  const t = CFG.line_template || '您好，我是{city}{company}，我想請專人協助開通0元試用網站，我的色碼是{colors}，藍圖編號是{ref}';
+  const v = {city: res.city || '', company: res.company || '', colors: (res.colors || []).map(c => c.hex).join('、'), ref: res.ref || ''};
+  return t.replace(/\{(city|company|colors|ref)\}/g, (m, k) => v[k]);
+}
+function lineLink(res) { return 'https://line.me/R/oaMessage/' + encodeURIComponent(CFG.oa_id) + '/?' + encodeURIComponent(lineText(res)); }
+function qrSVG(text) {
+  const m = window.QRMatrix(text), n = m.length, q = 4, N = n + q * 2;
+  let d = '';
+  m.forEach((row, r) => row.forEach((on, c) => { if (on) d += `M${c + q},${r + q}h1v1h-1z`; }));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges"><rect width="${N}" height="${N}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+function showLineQR(res) {   // desktop: LINE links only work on phones, so show a QR code of our short link
+  const text = lineText(res), ov = document.createElement('div'); ov.className = 'qrov';
+  ov.innerHTML = `<div class="qrbox"><h3>用手機 LINE 掃描 QR Code</h3><div class="note">掃描後會開啟對蹠點官方帳號，訊息已經幫你打好，按下傳送即可</div>
+    ${qrSVG(location.origin + '/q/' + encodeURIComponent(res.ref || ''))}
+    <div class="qmsg">${esc(text)}</div>
+    <button type="button" class="copy">複製訊息</button><button type="button" class="x">關閉</button>
+    <div class="note" style="margin-top:6px">也可以在電腦版 LINE 搜尋 ${esc(CFG.oa_id)}，貼上訊息傳送</div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('.x').onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  ov.querySelector('.copy').onclick = async e => { try { await navigator.clipboard.writeText(text); e.target.textContent = '已複製 ✓'; } catch (_) { e.target.textContent = '請手動選取複製'; } };
+}
+function needLogin() { return CFG.login_at === 'result' && !token && !STAFF; }
+function goLogin(res, act, ids) {   // remember the blueprint, then LINE login (with the add-friend prompt)
+  store('pl_last', JSON.stringify(res)); store('pl_pending', JSON.stringify({ref: res.ref, act, ids}));
+  (window.top || window).location.href = '/api/planner/line/login?' + new URLSearchParams({ref: res.ref || '', act, did: deviceId});
+}
+
+function drawChips() {
+  $('ind').innerHTML = INDUSTRIES.map(i => `<button type="button" class="chip" data-i="${esc(i)}">${esc(i)}</button>`).join('');
+  $('ind').querySelectorAll('button').forEach(b => b.onclick = () => { $('industry').value = b.dataset.i; markInd(); });
+  $('industry').oninput = markInd;
+  $('tone').innerHTML = Object.keys(TONES).map(t => `<button type="button" class="chip tone ${t === tone ? 'on' : ''}" data-t="${t}">${t}<span class="sw">${TONES[t].map(c => `<i style="background:${c}"></i>`).join('')}</span></button>`).join('');
+  $('tone').querySelectorAll('button').forEach(b => b.onclick = () => { tone = b.dataset.t; drawChips(); });
+  markInd();
+}
+function drawSdg() {
+  const S = window.SiteMock ? SiteMock.SDG : {};
+  $('sdg').innerHTML = Object.keys(S).map(n => `<button type="button" data-n="${n}" class="${SDGSEL.includes(+n) ? 'on' : ''}" style="background:${S[n][0]}"><b>${n}</b>${S[n][1]}</button>`).join('');
+  $('sdg').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const n = +b.dataset.n;
+    if (SDGSEL.includes(n)) SDGSEL = SDGSEL.filter(x => x !== n);
+    else if (SDGSEL.length >= 6) { $('msg').innerHTML = '<span class="err">永續目標最多選 6 個</span>'; return; }
+    else SDGSEL.push(n);
+    $('msg').textContent = ''; drawSdg();
+  });
+}
+function drawFeatures() {
+  if (!Array.isArray(CFG.features) || !CFG.features.length) return; // keep built-in list
+  $('feat').innerHTML = CFG.features.map(f => `<label><input type="checkbox" value="${esc(f.id)}"> ${esc(f.label)}</label>`).join('');
+}
+function markInd() { $('ind').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.i === $('industry').value.trim())); }
+
+function draft() { return {industry: $('industry').value, city: $('city').value, company: $('company').value, usp: $('usp').value, hours: $('hours').value, tone, features: [...document.querySelectorAll('#feat input:checked')].map(x => x.value), sdg: SDGSEL.slice()}; }
+function restore() {
+  try {
+    const d = JSON.parse(store('pl_draft') || 'null'); if (!d) return;
+    $('industry').value = d.industry || ''; $('company').value = d.company || ''; if (d.city) $('city').value = d.city; $('usp').value = d.usp || ''; $('hours').value = d.hours || '';
+    if (TONES[d.tone]) tone = d.tone;
+    document.querySelectorAll('#feat input').forEach(x => x.checked = (d.features || []).includes(x.value));
+    SDGSEL = (d.sdg || []).filter(n => n >= 1 && n <= 17).slice(0, 6);
+  } catch (e) {}
+}
+function lineAdd() { return 'https://line.me/R/ti/p/' + encodeURIComponent(CFG.oa_id); }
+
+async function loadQuota() {
+  if (STAFF) { $('quota').textContent = '後台使用：不限次數'; return; }
+  try {
+    const r = await fetch('/api/planner/quota?device_id=' + encodeURIComponent(deviceId), {headers: {'X-Planner-Token': token}});
+    if (r.ok) { const d = await r.json(); $('quota').textContent = `免費體驗次數：剩 ${d.left} / ${d.limit} 次` + (d.name ? `（${d.name}）` : ''); }
+    else if (r.status === 401) { token = ''; store('pl_tok', null); $('quota').textContent = CFG.line_login ? '使用 LINE 登入後即可免費體驗（每個帳號 ' + CFG.limit + ' 次）' : ''; }
+  } catch (e) {}
+}
+
+function setPalette(cols) {
+  const r = document.documentElement.style;
+  [1, 2, 3, 4, 5].forEach((n, i) => r.setProperty('--p' + n, (cols[i] || {}).hex || '#888'));
+}
+
+
+function render(res, left) {
+  setPalette(res.colors);
+  try { store('pl_last', JSON.stringify(res)); } catch (e) {}
+  const p = res.colors.map(c => `<div><b style="background:${esc(c.hex)}"></b><span><strong>${esc(c.hex)}</strong><br>${esc(c.name)}${c.role ? '・' + esc(c.role) : ''}</span></div>`).join('');
+  const link = lineLink(res);
+  const pages = SiteMock.pages(res);
+  const tabs = pages.map((pg, i) => `<button type="button" class="chip ${i ? '' : 'on'}" data-pg="${pg.id}">${esc(pg.name)}</button>`).join('');
+  const seo = res.site.seo || {}, ed = res.edu || {};
+  const _u = (ed.units || []).map((u, i) => `<div class="unit"><b>單元 ${i + 1}｜${esc(u.title)}</b><small>學習目標：${esc(u.goal)}</small><ul>${(u.points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${u.quiz ? `<small>小測驗：${esc(u.quiz)}</small>` : ''}</div>`).join('');
+  $('out').innerHTML = `
+    ${res.ref ? `<div class="card refbox">你的藍圖編號：<b>#${esc(res.ref)}</b><span class="note">　諮詢時提供此編號，專人可直接調出你的完整規劃</span></div>` : ''}
+    <div class="card"><div class="step">推薦的品牌配色</div><div class="pal">${p}</div><div>${esc(res.color_reason)}</div></div>
+    <div class="card"><div class="step">網站頁面預覽 <span class="tag">示意</span></div>
+      <div class="chips" style="margin:8px 0 10px">${tabs}</div>
+      ${(res.missing && res.missing.length) ? `<p class="note" style="color:#b45309">「${esc(res.missing.join('、'))}」這次沒有產生成功，這次不會扣免費次數，可以再按一次產生。</p>` : ''}
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>${esc(res.company)}</span></div><div class="view" id="sitebox"></div></div>
+      <p class="note" style="margin-top:8px">可以點右下角「聯絡我們」試試線上客服與社群整合按鈕（按住可拖曳移動）；圖片位置為示意。</p></div>
+    ${seo.title ? `<div class="card"><div class="step">Google 搜尋結果預覽（SEO）</div><div class="seo"><div class="u">${esc(res.company)} › 首頁</div><div class="t">${esc(seo.title)}</div><div class="d">${esc(seo.desc)}</div></div></div>` : ''}
+    <div class="card"><div class="step">試用：教材一鍵生成 <span class="tag">我的商店後台功能</span></div>
+      <p class="note">上傳店家資料、按下生成，系統就會整理成員工教材與小測驗。試用版依你剛才填寫的資料產生；正式開通後可上傳你自己的文件。</p>
+      <div class="bp" id="edubox" style="background:none">${SiteMock.eduTool(res)}</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="cta dl" id="dl" style="flex:1">⬇ 下載此頁藍圖（PNG）</button><button type="button" class="cta dl" id="dlall" style="flex:1">⬇ 下載全部頁面（PNG）</button></div>
+    <div class="note" id="dlmsg"></div>
+    <a class="cta" id="cta" target="_blank" rel="noopener" href="${link}">💬 ${esc(CFG.cta_text || '傳送藍圖至對蹠點 LINE 諮詢')}</a>
+    ${needLogin() ? '<p class="note" style="text-align:center">下載與申請需要 LINE 登入；登入時可加入對蹠點好友，藍圖會直接傳到你的 LINE。</p>' : ''}`;
+  res.lineLink = link;
+  res.oa_id = res.oa_id || CFG.oa_id;
+  let curPage = pages[0].id;
+  const show = id => {
+    curPage = id;
+    SiteMock.mountSite($('sitebox'), res, id, show);
+    document.querySelectorAll('[data-pg]').forEach(b => b.classList.toggle('on', b.dataset.pg === id));
+  };
+  document.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => show(b.dataset.pg));
+  SiteMock.bindWidget($('edubox'));
+  const isMobile = /Android|iPhone|iPad|iPod|Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+  const toDataURL = blob => new Promise((ok, no) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = no; fr.readAsDataURL(blob); });
+  const showImages = async ids => {   // phones / in-app browsers: show images to long-press & save
+    const names = SiteMock.pages(res).reduce((m, p) => (m[p.id] = p.name, m), {});
+    const ov = document.createElement('div'); ov.className = 'imgov';
+    ov.innerHTML = '<div class="imgov-h"><b>長按圖片 →「儲存影像／加入照片」即可存到相簿</b><button type="button">✕ 關閉</button></div><div class="imgov-b"><p class="note">圖片產生中…</p></div>';
+    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    ov.querySelector('button').onclick = () => { ov.remove(); document.body.style.overflow = ''; };
+    const box = ov.querySelector('.imgov-b'); let html = '';
+    for (const id of ids) {
+      const url = await toDataURL(await SiteMock.pagePNG(res, id));
+      html += `<div class="imgov-t">${esc(names[id] || id)}</div><img src="${url}" alt="${esc(res.company)} ${esc(names[id] || id)}">`;
+      box.innerHTML = html + (ids.length > 1 && id !== ids[ids.length - 1] ? '<p class="note">下一頁產生中…</p>' : '');
+    }
+  };
+  const dlDo = async ids => {
+    $('dlmsg').textContent = '圖片產生中…';
+    try {
+      if (isMobile) { await showImages(ids); $('dlmsg').textContent = ''; return; }
+      const names = await SiteMock.downloadPNG(res, ids);
+      $('dlmsg').innerHTML = (LOGIN_TIP ? '<b>' + LOGIN_TIP + '</b><br>' : '') + (ids.length > 1 ? `已下載 ${names.length} 張圖片到電腦的「下載」資料夾。若瀏覽器詢問「是否允許下載多個檔案」，請按允許。` : '已下載「' + esc(names[0]) + '」到電腦的「下載」資料夾。');
+    } catch (e) {
+      document.querySelectorAll('.imgov').forEach(x => x.remove()); document.body.style.overflow = '';
+      $('dlmsg').innerHTML = '<span class="err">這個瀏覽器無法產生圖片。請直接截圖保存，或按下方按鈕把藍圖傳給我們。</span>';
+    }
+  };
+  $('dl').onclick = () => needLogin() ? goLogin(res, 'dl', [curPage]) : dlDo([curPage]);
+  $('dlall').onclick = () => needLogin() ? goLogin(res, 'dl', pages.map(p => p.id)) : dlDo(pages.map(p => p.id));
+  $('cta').onclick = ev => {
+    if (needLogin()) { ev.preventDefault(); goLogin(res, 'cta', []); return; }
+    if (!IS_MOBILE) { ev.preventDefault(); showLineQR(res); }
+  };
+  window.PL_LINE_GO = () => { if (IS_MOBILE) location.href = lineLink(res); else showLineQR(res); };  // green LINE button inside the preview
+  show(pages[0].id);
+  if (left != null) $('quota').textContent = `免費體驗次數：剩 ${left} 次`;
+  $('out').scrollIntoView({behavior: 'smooth'});
+}
+
+$('go').onclick = async () => {
+  const d = draft(), msg = $('msg'), b = $('go');
+  msg.textContent = '';
+  if ((!CFG.fixed_industry && !d.industry.trim()) || !d.city || !d.company.trim()) {
+    msg.innerHTML = '<span class="err">' + (CFG.fixed_industry ? '請選擇縣市並填寫店名' : '請填寫行業別、縣市與店名') + '</span>'; return;
+  }
+  if (CFG.login_at === 'generate' && !token && !STAFF) {
+    store('pl_draft', JSON.stringify(d));
+    (window.top || window).location.href = '/api/planner/line/login';
+    return;
+  }
+  b.disabled = true;
+  const steps = ['正在規劃配色…', '正在撰寫網站文案…', '正在整理常見問題與客服…', '正在撰寫粉專貼文…', '正在產生教材…', '快完成了，正在組合頁面…'];
+  let si = 0; b.textContent = steps[0] + '（約 1–2 分鐘）';
+  const tick = setInterval(() => { si = Math.min(si + 1, steps.length - 1); b.textContent = steps[si] + '（約 1–2 分鐘）'; }, 15000);
+  const ctl = new AbortController(), guard = setTimeout(() => ctl.abort(), 190000);
+  try {
+    const r = await fetch('/api/planner/generate', {method: 'POST', signal: ctl.signal, headers: Object.assign({'Content-Type': 'application/json', 'X-Planner-Token': token}, STAFF ? {'X-App-Password': STAFF} : {}), body: JSON.stringify(Object.assign({device_id: deviceId}, d))});
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { token = ''; store('pl_tok', null); store('pl_draft', JSON.stringify(d)); msg.innerHTML = '<span class="err">登入已過期，請再按一次生成並重新登入</span>'; }
+    else if (r.status === 402 || r.status === 429) {
+      msg.innerHTML = `<span class="err">${esc(j.detail || '次數已用完')}</span>`;
+      $('out').innerHTML = `<a class="cta alt" target="_blank" rel="noopener" href="${lineAdd()}">加入對蹠點 LINE，由專人協助你</a>`;
+    }
+    else if (!r.ok) msg.innerHTML = '<span class="err">' + esc(j.detail || ('發生錯誤（' + r.status + '）')) + '</span>';
+    else { store('pl_draft', null); render(j.result, j.left); }
+  } catch (e) { msg.innerHTML = '<span class="err">' + (e.name === 'AbortError' ? '系統目前比較忙碌，等候太久了，請稍後再試（不會扣除體驗次數）' : '連線失敗，請稍後再試') + '</span>'; }
+  clearInterval(tick); clearTimeout(guard);
+  b.disabled = false; b.textContent = CFG.go_text || '立即生成專屬網站藍圖';
+};
+
+(async function () {
+  try { CFG = await (await fetch('/api/planner/config')).json(); } catch (e) {}
+  $('city').innerHTML = '<option value="">請選擇縣市</option>' + CITIES.map(c => `<option>${c}</option>`).join('');
+  drawFeatures(); restore(); drawChips(); drawSdg();
+  $('go').textContent = CFG.go_text || '立即生成專屬網站藍圖';
+  if (CFG.login_at === 'generate' && !token && !STAFF) $('go').textContent = '用 LINE 登入並' + (CFG.go_text || '生成專屬網站藍圖');
+  if (CFG.fixed_industry) {   // single-industry site: no wording that suggests other industries
+    $('indbox').style.display = 'none'; $('step1').textContent = 'STEP 1　品牌風格';
+    $('company').placeholder = '例：晴禾堂';
+    $('usplbl').textContent = '店家特色'; $('usp').placeholder = '例：在地經營三代、親切服務、定期舉辦節氣活動';
+    $('industry').value = '';
+  }
+  if (CFG.title) { $('ttl').textContent = CFG.title; document.title = CFG.title + '｜對蹠點'; }
+  loadQuota();
+  if (VIEW) {   // blueprint link pushed to the visitor's LINE
+    try {
+      const r = await fetch('/api/planner/blueprint?t=' + encodeURIComponent(VIEW));
+      if (r.ok) { render((await r.json()).result, null); $('msg').innerHTML = '這是你之前規劃的網站藍圖，也可以重新填寫、再規劃一次。'; }
+      else $('msg').innerHTML = '<span class="err">這個藍圖連結已失效，歡迎重新規劃。</span>';
+    } catch (e) {}
+    return;
+  }
+  if (RET && RET.ref) {
+    let last = null, pend = null;
+    try { last = JSON.parse(store('pl_last') || 'null'); pend = JSON.parse(store('pl_pending') || 'null'); } catch (e) {}
+    store('pl_pending', null);
+    if (last && last.ref === RET.ref) {
+      render(last, null);
+      const tip = RET.p ? '已加入對蹠點好友，藍圖也傳到你的 LINE 了！' : RET.f === '1' ? '已加入對蹠點好友！' : 'LINE 登入成功！';
+      $('dlmsg').innerHTML = '<b>' + tip + '</b>'; LOGIN_TIP = tip;
+      if (RET.act === 'dl') {   // finish the download the visitor asked for before logging in
+        setTimeout(() => (pend && pend.ids && pend.ids.length === 1 ? $('dl') : $('dlall')).click(), 400);
+      } else if (RET.act === 'cta') {
+        if (/Android|iPhone|iPad|iPod|Line\//i.test(navigator.userAgent)) location.href = $('cta').href;
+        else $('dlmsg').innerHTML = '<b>' + tip + '</b> 請按下方按鈕把藍圖傳給我們（電腦版會顯示 QR Code，請用手機 LINE 掃描）。';
+      }
+    }
+  }
+})();
+</script>
+</body>
+</html>

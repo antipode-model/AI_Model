@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 數位賦能平台</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --mute:#667085; --line:#e4e7ec; --brand:#2f6fed; --bad:#d92d20; --good:#12b76a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; padding:14px 24px; background:var(--card); border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; }
+  .auth { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--mute); }
+  input, select, textarea { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:110px; resize:vertical; }
+  .auth input { width:160px; }
+  button { padding:9px 16px; border:0; border-radius:8px; background:var(--brand); color:#fff; font:inherit; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  button.small { padding:4px 10px; font-size:12px; }
+  button:disabled { opacity:.55; cursor:wait; }
+  nav { display:flex; flex-wrap:wrap; gap:6px; padding:14px 24px 0; }
+  nav button { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  nav button.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+  main { padding:16px 24px 24px; max-width:1200px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .card h2 { margin:0 0 4px; font-size:17px; }
+  .desc { color:var(--mute); font-size:13px; margin:0 0 14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  label { display:block; font-size:13px; color:var(--mute); margin-bottom:4px; }
+  .full { grid-column:1/-1; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .msg { font-size:13px; margin-top:10px; }
+  .err { color:var(--bad); white-space:pre-wrap; }
+  .ok { color:var(--good); }
+  .tag { display:inline-block; font-size:12px; background:#eef3ff; color:var(--brand); border-radius:6px; padding:2px 8px; margin-right:6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:500; font-size:12px; }
+  tr.sec td { background:#eef3ff; font-weight:600; color:var(--brand); }
+  .len { white-space:nowrap; font-size:12px; color:var(--mute); }
+  .len.bad { color:var(--bad); font-weight:600; }
+  .md h2, .md h3, .md h4 { margin:16px 0 6px; }
+  .md h2 { font-size:17px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  .md p { margin:6px 0; }
+  .md ul { margin:6px 0 6px 20px; padding:0; }
+  .md table { margin:8px 0; }
+  .chat { height:380px; overflow:auto; border:1px solid var(--line); border-radius:10px; padding:12px; background:#fafbfc; }
+  .bubble { max-width:82%; padding:9px 13px; border-radius:12px; margin:8px 0; white-space:pre-wrap; }
+  .bubble.u { background:var(--brand); color:#fff; margin-left:auto; }
+  .bubble.a { background:#fff; border:1px solid var(--line); }
+  details { font-size:12px; color:var(--mute); margin-top:6px; }
+  footer { text-align:center; font-size:12px; color:var(--mute); padding:8px 24px 30px; }
+  .hidden { display:none; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px 14px; }
+  .chips label { display:flex; align-items:center; gap:5px; margin:0; font-size:13px; color:var(--ink); }
+  .chips input { width:auto; }
+  .cmpgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:12px; }
+  .cmpcard { border:1px solid var(--line); border-radius:10px; padding:12px; background:#fff; }
+  .cmpcard h4 { margin:0 0 6px; font-size:14px; }
+  .cmpcard .body { font-size:13px; max-height:420px; overflow:auto; }
+  .layhint { font-size:13px; color:var(--mute); }
+  .laybox { border:1px solid var(--line); border-radius:10px; background:#fff; padding:10px; overflow:auto; max-height:78vh; text-align:center; }
+  .laybox svg { max-width:100%; height:auto; }
+  .secbtns { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+  .secbtns button.on { background:#7c3aed; color:#fff; border-color:#7c3aed; }
+  .fchips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .fchips button.on { background:#ede9fe; border-color:#7c3aed; color:#5b21b6; }
+  #layModal { position:fixed; inset:0; background:rgba(15,23,42,.55); z-index:50; display:flex; align-items:flex-start; justify-content:center; padding:24px; overflow:auto; }
+  #layModal .inner { background:#fff; border-radius:12px; padding:16px; max-width:880px; width:100%; }
+  .sitewrap { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:16px; align-items:start; }
+  .sidelay { position:sticky; top:8px; border:1px solid var(--line); border-radius:10px; padding:10px; background:#fff; max-height:92vh; overflow:auto; }
+  .sidelay .laybox { border:0; padding:0; max-height:none; }
+  tr.rowsel td { background:#f5f3ff; }
+  td button { white-space:nowrap; }
+  tr[data-row] { cursor:pointer; }
+  @media (max-width:1000px) { .sitewrap { grid-template-columns:1fr; } .sidelay { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 數位賦能平台</h1>
+  <div class="auth">
+    <span id="modelTag"></span>
+    <input id="pw" type="password" placeholder="平台密碼" autocomplete="off">
+    <button id="pwBtn" class="small">登入</button>
+  </div>
+</header>
+<nav id="tabs"></nav>
+<main id="panels"></main>
+
+<script src="/static/sitemock.js"></script>
+<script>
+const TABS = [
+  {id:'site', name:'1 網站規劃藍圖'},
+  {id:'seo', name:'2 SEO 生成'},
+  {id:'kb', name:'3 知識庫建立'},
+  {id:'chat', name:'4 AI 客服問答'},
+  {id:'edu', name:'5 教材生成'},
+  {id:'industry', name:'6 產業知識整理'},
+];
+let META = null, KBS = [], TPLS = [];
+let current = 'site';
+let chatHistory = [];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+async function api(path, opts = {}) {
+  opts.headers = Object.assign({}, opts.headers || {}, {'x-app-password': sessionStorage.getItem('pw') || ''});
+  const r = await fetch(path, opts);
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    let d = data && data.detail;
+    if (d && typeof d !== 'string') d = JSON.stringify(d);
+    throw new Error(d || ('HTTP ' + r.status));
+  }
+  return data;
+}
+const post = (path, obj) => api(path, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(obj)});
+
+function copy(text, btn) {
+  const done = () => { if (btn) { const o = btn.textContent; btn.textContent = '已複製'; setTimeout(() => btn.textContent = o, 1200); } };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+  else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+}
+function download(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type: type || 'text/plain;charset=utf-8'}));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+
+function md2html(md) {
+  const lines = esc(md).split('\n');
+  let out = '', list = false, table = [];
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const flushList = () => { if (list) { out += '</ul>'; list = false; } };
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(r => !/^\s*\|?\s*:?-{2,}/.test(r)).map(r => r.replace(/^\s*\||\|\s*$/g, '').split('|').map(c => inline(c.trim())));
+    out += '<table>' + rows.map((r, i) => '<tr>' + r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join('') + '</tr>').join('') + '</table>';
+    table = [];
+  };
+  for (const raw of lines) {
+    const l = raw.trimEnd();
+    if (/^\s*\|/.test(l)) { flushList(); table.push(l); continue; }
+    flushTable();
+    let m;
+    if ((m = l.match(/^(#{1,4})\s+(.*)$/))) { flushList(); const n = Math.min(m[1].length + 1, 4); out += `<h${n}>${inline(m[2])}</h${n}>`; }
+    else if ((m = l.match(/^\s*(?:[-*]|\d+[.)])\s+(.*)$/))) { if (!list) { out += '<ul>'; list = true; } out += `<li>${inline(m[1])}</li>`; }
+    else if (!l.trim()) { flushList(); }
+    else { flushList(); out += `<p>${inline(l)}</p>`; }
+  }
+  flushList(); flushTable();
+  return out;
+}
+
+/* SEO result as a search-result preview plus labelled sections (falls back to plain Markdown). */
+function seoParse(t) {
+  const names = [['title', /^SEO\s*標題/i], ['desc', /^Meta\s*描述/i], ['h1', /^H1(?![0-9])/i], ['outline', /^文章大綱/], ['body', /^內文/], ['links', /^建議的內部連結(與相關關鍵字)?/]];
+  const out = {}, pre = []; let cur = null, buf = [];
+  const flush = () => { if (cur) out[cur] = ((out[cur] || '') + '\n' + buf.join('\n')).trim(); buf = []; };
+  for (const raw of String(t || '').split('\n')) {
+    if (/^\s*-{3,}\s*$/.test(raw)) continue;
+    const line = raw.replace(/^\s*#{1,6}\s*/, '').replace(/^\*\*(.+?)\*\*\s*/, '$1 ').trim();
+    const hit = line.length < 60 && names.find(([, re]) => re.test(line));
+    if (hit) {
+      flush(); cur = hit[0];
+      const rest = line.replace(hit[1], '').replace(/^\s*[（(][^）)]*[）)]/, '').replace(/^\s*[:：]\s*/, '').trim();
+      if (rest) buf.push(rest);
+      continue;
+    }
+    if (cur) buf.push(raw); else if (line) pre.push(line);
+  }
+  flush();
+  if (!out.title && pre.length) { out.title = pre[0]; out.desc = out.desc || pre[1]; out.h1 = out.h1 || pre[2]; }
+  return out;
+}
+function seoView(text, inputs) {
+  const s = seoParse(text);
+  if (!s.title || !s.desc) return '<div class="md">' + md2html(text) + '</div>';
+  const one = v => (v || '').replace(/\s+/g, ' ').replace(/\*\*/g, '').trim();
+  const title = one(s.title), desc = one(s.desc);
+  const site = (inputs && inputs.business) || '網站', page = (inputs && inputs.page_type) || '';
+  const outline = o => {
+    const rows = (o || '').split('\n').map(l => l.replace(/^\s*[-*]\s*/, '').trim()).filter(Boolean);
+    if (!rows.some(l => /^H[23]\s*[：:]/i.test(l))) return md2html(o || '');
+    return rows.map(l => { const m = l.match(/^H([23])\s*[：:]\s*(.*)$/i); if (!m) return ''; return `<div class="seo-o seo-o${m[1]}"><span>H${m[1]}</span>${esc(m[2].replace(/\*\*/g, ''))}</div>`; }).join('');
+  };
+  const sec = (h, body) => body ? `<h3 class="seo-h">${h}</h3><div class="md">${md2html(body)}</div>` : '';
+  return `<style>
+    .seo-card{border:1px solid #dadce0;border-radius:12px;padding:14px 16px;background:#fff;font-family:arial,sans-serif;max-width:640px}
+    .seo-card .u{color:#202124;font-size:13px}.seo-card .t{color:#1a0dab;font-size:20px;line-height:1.3;margin:4px 0}.seo-card .d{color:#4d5156;font-size:14px;line-height:1.55}
+    .seo-lbl{font-size:13px;color:#5f6368;margin:14px 0 6px}.seo-cnt{display:flex;gap:10px;margin-top:8px;font-size:12px;color:#5f6368}
+    .seo-cnt span{background:#f1f3f4;border-radius:999px;padding:3px 10px}.seo-h{font-size:16px;margin:22px 0 6px;padding-top:12px;border-top:1px solid #eee}
+    .seo-h1{font-size:22px;font-weight:700;margin:4px 0 0}
+    .seo-o{margin:4px 0;line-height:1.5}.seo-o span{display:inline-block;min-width:30px;font-size:11px;color:#fff;background:#3b6fd8;border-radius:4px;text-align:center;margin-right:8px;padding:1px 0}.seo-o2{font-weight:700;margin-top:10px}.seo-o3{padding-left:28px}.seo-o3 span{background:#8aa8e8}
+  </style>
+  <div class="seo-lbl">Google 搜尋結果預覽</div>
+  <div class="seo-card"><div class="u">${esc(site)}${page ? ' › ' + esc(page) : ''}</div><div class="t">${esc(title)}</div><div class="d">${esc(desc)}</div></div>
+  <div class="seo-cnt"><span>標題 ${title.length} 字</span><span>描述 ${desc.length} 字</span></div>
+  ${s.h1 ? `<h3 class="seo-h">頁面主標題（H1）</h3><div class="seo-h1">${esc(one(s.h1))}</div>` : ''}
+  ${s.outline ? `<h3 class="seo-h">文章大綱</h3>${outline(s.outline)}` : ''}${sec('內文', s.body)}${sec('內部連結與延伸關鍵字', s.links)}`;
+}
+
+/* Training handout layout: cover, styled sections, unit cards, label chips. */
+function eduView(text) {
+  let t = String(text || '').replace(/\$\\rightarrow\$/g, '→').replace(/\$\\to\$/g, '→').replace(/\\rightarrow/g, '→');
+  t = t.replace(/^\s*-{3,}\s*$/gm, '');
+  const first = t.search(/^#{1,3}\s/m);
+  if (first > 0) t = t.slice(first);              // drop any chatty preamble
+  let title = '';
+  t = t.replace(/^#{1,3}\s*課程名稱[：:]?\s*(.*)\n+([^\n#][^\n]*)?/m, (m, a, b) => { title = (a || b || '').replace(/\*\*/g, '').trim(); return ''; });
+  let html = md2html(t)
+    .replace(/【([^】]{1,14})】/g, '<span class="edu-tag">$1</span>')
+    .replace(/<p>(☐|□)\s*/g, '<p class="edu-chk">☐ ')
+    .replace(/<li>(☐|□)\s*/g, '<li class="edu-chk">☐ ');
+  html = html.replace(/<h4>/g, '</section><section class="edu-unit"><h4>');
+  html = html.replace(/<h3>/g, '</section><h3>');
+  html = '<section class="edu-intro">' + html + '</section>';
+  html = html.replace(/<section class="edu-intro"><\/section>/, '').replace(/<section[^>]*>\s*<\/section>/g, '');
+  return `<style>
+    .edu{max-width:880px;margin:0 auto;color:#1f2933;line-height:1.75}
+    .edu-cover{background:linear-gradient(135deg,#2f6db5,#4b8bd6);color:#fff;border-radius:14px;padding:26px 28px;margin:8px 0 20px}
+    .edu-cover small{opacity:.85;font-size:13px;letter-spacing:.1em}.edu-cover h2{color:#fff;font-size:26px;margin:6px 0 0;border:0;padding:0}
+    .edu h3{font-size:19px;color:#1f4f8a;background:#eef4fc;border-radius:8px;padding:8px 14px;margin:28px 0 12px;border:0}
+    .edu-unit{border:1px solid #e3e8ef;border-radius:12px;padding:6px 20px 14px;margin:14px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .edu-unit h4{font-size:17px;margin:12px 0 8px;color:#111}
+    .edu table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+    .edu th{background:#f3f6fa;text-align:left;font-weight:600}.edu th,.edu td{border:1px solid #dfe5ec;padding:7px 10px;vertical-align:top}
+    .edu-tag{display:inline-block;font-size:12px;font-weight:700;color:#2f6db5;background:#e7f0fb;border-radius:999px;padding:1px 10px;margin:6px 6px 2px 0}
+    .edu-chk{list-style:none}.edu ul{padding-left:22px}.edu p{margin:6px 0}
+    @media print{.edu-cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}.edu-unit{break-inside:avoid}}
+  </style><div class="edu">${title ? `<div class="edu-cover"><small>教育訓練講義</small><h2>${esc(title)}</h2></div>` : ''}${html}</div>`;
+}
+
+/* Industry knowledge card: cover, source legend, styled tables, source chips, post cards, checklist. */
+function indView(text) {
+  let t = String(text || '').replace(/^\s*-{3,}\s*$/gm, '');
+  const first = t.search(/^#{1,3}\s/m);
+  if (first > 0) t = t.slice(first);
+  let title = '', tagline = '';
+  t = t.replace(/^#{1,3}\s*知識卡名稱[：:]?\s*(.*)\n+([^\n#|][^\n]*)?/m, (m, a, b) => { title = (a || '').replace(/\*\*/g, '').trim(); tagline = (b || '').replace(/\*\*/g, '').trim(); return ''; });
+  if (!title) return '<div class="md">' + md2html(text) + '</div>';
+  const SRC = {'資料': 'ind-s1', '常識': 'ind-s2', '待補': 'ind-s3'};
+  let html = md2html(t)
+    .replace(/<td>\s*(資料|常識|待補)\s*<\/td>/g, (m, k) => `<td class="ind-src"><span class="${SRC[k]}">${k}</span></td>`)
+    .replace(/【(資料|常識|待補)】/g, (m, k) => `<span class="${SRC[k]}">${k}</span>`)
+    .replace(/<(p|li)>(☐|□)\s*/g, '<$1 class="ind-chk">☐ ');
+  // sections: md2html turns "##" into <h3> and "###"/"####" into <h4>; posts ("貼文…") become cards
+  html = html.split(/(?=<h3>)/).map(sec => {
+    const parts = sec.split(/(?=<h4>)/);
+    return '<section class="ind-sec">' + parts.map(p => /^<h4>\s*貼文/.test(p) ? `<div class="ind-post">${p}</div>` : p).join('') + '</section>';
+  }).join('');
+  const n = k => (t.match(new RegExp('\\|\\s*' + k + '\\s*\\|', 'g')) || []).length;
+  return `<style>
+    .ind{max-width:960px;margin:0 auto;color:#1f2933;line-height:1.7}
+    .ind-cover{background:linear-gradient(135deg,#1f7a6d,#2ea58f);color:#fff;border-radius:14px;padding:24px 28px;margin:8px 0 14px}
+    .ind-cover small{opacity:.85;font-size:13px;letter-spacing:.1em}.ind-cover .ind-t{color:#fff;font-size:25px;font-weight:700;margin:6px 0 4px}
+    .ind-cover p{margin:0;opacity:.95}
+    .ind-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#52606d;margin:0 0 8px}
+    .ind h3{font-size:19px;color:#155e54;background:#e8f5f2;border-radius:8px;padding:8px 14px;margin:28px 0 10px;border:0}
+    .ind h4{font-size:16px;margin:16px 0 6px;color:#155e54}
+    .ind table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px;background:#fff}
+    .ind th{background:#f2f7f6;text-align:left;font-weight:600;white-space:nowrap}.ind th,.ind td{border:1px solid #dde7e5;padding:7px 10px;vertical-align:top}
+    .ind td.ind-src{width:56px;text-align:center}
+    .ind-s1,.ind-s2,.ind-s3{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;white-space:nowrap}
+    .ind-s1{color:#1d7a3e;background:#e3f5e9}.ind-s2{color:#2f6db5;background:#e7f0fb}.ind-s3{color:#b45309;background:#fdf0dc}
+    .ind-post{border:1px solid #e3e8ef;border-radius:12px;padding:4px 18px 10px;margin:12px 0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+    .ind-post h4{font-size:15px;margin:10px 0 6px;color:#111}
+    .ind-chk{list-style:none;margin:4px 0}.ind ul{padding-left:22px}.ind p{margin:6px 0}
+    @media print{.ind-cover,.ind-s1,.ind-s2,.ind-s3{-webkit-print-color-adjust:exact;print-color-adjust:exact}.ind table,.ind-post{break-inside:avoid}}
+  </style><div class="ind">
+    <div class="ind-cover"><small>產業知識卡</small><div class="ind-t">${esc(title)}</div>${tagline ? `<p>${esc(tagline)}</p>` : ''}</div>
+    <div class="ind-legend"><span><span class="ind-s1">資料</span> 原始資料寫到的（${n('資料')}）</span><span><span class="ind-s2">常識</span> 產業常識，請店家確認（${n('常識')}）</span><span><span class="ind-s3">待補</span> 需店家提供（${n('待補')}）</span></div>
+    ${html}</div>`;
+}
+
+function busy(btn, on, text) {
+  btn.disabled = on;
+  if (on) { btn.dataset.t = btn.textContent; btn.textContent = text || '處理中…（約 10–60 秒）'; }
+  else if (btn.dataset.t) btn.textContent = btn.dataset.t;
+}
+
+/* ---------- shared selects ---------- */
+function modelSelect(key) {
+  const def = (META.routing && META.routing[key]) || '';
+  const groups = {};
+  META.models.forEach(m => (groups[m.group || '其他'] = groups[m.group || '其他'] || []).push(m));
+  let html = `<select id="${key}_model"><option value="">自動（${esc(def)}）</option>`;
+  for (const g in groups) html += `<optgroup label="${esc(g)}">` + groups[g].map(m => `<option value="${esc(m.id)}">${esc(m.label || m.id)}</option>`).join('') + '</optgroup>';
+  return html + '</select>';
+}
+function refreshSelects() {
+  document.querySelectorAll('select[data-kind="kb"]').forEach(s => {
+    const cur = s.value;
+    s.innerHTML = '<option value="">（不使用）</option>' + KBS.map(k => `<option>${esc(k.name)}</option>`).join('');
+    if (cur) s.value = cur;
+  });
+  document.querySelectorAll('select[data-kind="tpl"]').forEach(s => {
+    const cur = s.value;
+    s.innerHTML = '<option value="">（不使用）</option>' + TPLS.map(t => `<option>${esc(t.name)}</option>`).join('');
+    if (cur) s.value = cur;
+  });
+  if ($('chat_kb')) {
+    const cur = $('chat_kb').value;
+    $('chat_kb').innerHTML = KBS.map(k => `<option>${esc(k.name)}</option>`).join('') || '<option value="">（尚無知識庫）</option>';
+    if (cur) $('chat_kb').value = cur;
+  }
+  if ($('kb_names')) $('kb_names').innerHTML = KBS.map(k => `<option value="${esc(k.name)}">`).join('');
+  if ($('kb_list')) $('kb_list').innerHTML = KBS.length ? KBS.map(k => `${esc(k.name)}：${k.chunks} 段（FAQ ${k.faq} 組）`).join('<br>') : '尚未建立';
+  if ($('tpl_list')) {
+    $('tpl_list').innerHTML = TPLS.length ? TPLS.map(t => `<span class="tag">${esc(t.name)}</span><button class="ghost small" data-view="${esc(t.name)}">查看</button> `).join('') : '尚未儲存任何產業模板';
+    $('tpl_list').querySelectorAll('[data-view]').forEach(b => b.onclick = async () => {
+      try { const d = await api('/api/industry/get?name=' + encodeURIComponent(b.dataset.view)); $('tpl_view').innerHTML = `<h3 style="font-size:15px">${esc(d.name)}</h3><div class="md">${md2html(d.content)}</div>`; }
+      catch (e) { $('tpl_view').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+    });
+  }
+}
+async function loadLists() {
+  try { KBS = await api('/api/kb/list'); } catch (e) {}
+  try { TPLS = await api('/api/industry/list'); } catch (e) {}
+  refreshSelects();
+}
+
+/* ---------- tabs ---------- */
+function renderTabs() {
+  $('tabs').innerHTML = TABS.map(t => `<button data-t="${t.id}" class="${t.id === current ? 'active' : ''}">${t.name}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => { current = b.dataset.t; renderTabs(); showPanel(); });
+}
+function showPanel() {
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('hidden', p.dataset.p !== current));
+  loadLists();
+}
+
+
+/* ---------- panel 1: website planner (same page as the public /planner, embedded; no quota from admin) ---------- */
+function plannerPanel() {
+  return `<section class="panel card hidden" data-p="site">
+    <h2>網站規劃藍圖</h2>
+    <p class="desc">與公開的網站規劃頁（<a href="/planner" target="_blank" rel="noopener">/planner</a>）相同：填寫店家資料，產生配色、各頁文案、常見問題、Google 搜尋預覽與教材大綱。從後台使用不限次數。</p>
+    <iframe id="planner_frame" title="網站規劃藍圖" style="width:100%;height:80vh;border:1px solid #e5e7eb;border-radius:10px;background:#fff"></iframe>
+  </section>`;
+}
+function bindPlanner() {
+  const f = $('planner_frame');
+  if (!f.src) f.src = '/planner';
+  // grow the frame to its content (same origin)
+  setInterval(() => { try { const h = f.contentDocument.documentElement.scrollHeight; if (h > 200) f.style.height = (h + 20) + 'px'; } catch (e) {} }, 800);
+}
+
+/* ---------- panels 2, 5, 6: text modules ---------- */
+function textPanel(key, m) {
+  const fields = m.fields.map(f => {
+    let input;
+    const id = `${key}_${f.key}`;
+    if (f.type === 'textarea') input = `<textarea id="${id}" placeholder="${esc(f.placeholder || '')}"></textarea>`;
+    else if (f.type === 'select') input = `<select id="${id}">${f.options.map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
+    else if (f.type === 'kb') input = `<select id="${id}" data-kind="kb"></select>`;
+    else if (f.type === 'tpl') input = `<select id="${id}" data-kind="tpl"></select>`;
+    else input = `<input id="${id}" placeholder="${esc(f.placeholder || '')}">`;
+    return `<div class="${f.type === 'textarea' ? 'full' : ''}"><label>${esc(f.label)}</label>${input}</div>`;
+  }).join('');
+  return `<section class="panel card hidden" data-p="${key}">
+    <h2>${esc(m.name)}</h2><p class="desc">${esc(m.desc)}</p>
+    <div class="grid">${fields}<div><label>使用模型</label>${modelSelect(key)}</div></div>
+    <div class="row"><button id="${key}_go">開始生成</button></div>
+    <div id="${key}_msg" class="msg"></div>
+    <div id="${key}_out"></div>
+    ${key === 'industry' ? '<div id="tpl_box" style="margin-top:22px"><h3 style="font-size:15px;margin:0 0 6px">已儲存的產業模板</h3><div id="tpl_list" class="desc">載入中…</div><div id="tpl_view"></div></div>' : ''}
+  </section>`;
+}
+function bindText(key, m) {
+  $(key + '_go').onclick = async () => {
+    const b = $(key + '_go'), msg = $(key + '_msg');
+    const inputs = {}; m.fields.forEach(f => inputs[f.key] = $(key + '_' + f.key).value);
+    msg.textContent = ''; $(key + '_out').innerHTML = ''; busy(b, true);
+    try {
+      const d = await post('/api/text/' + key, {inputs, model: $(key + '_model').value || null});
+      let extra = '';
+      if (key === 'industry') extra = `<div class="row"><input id="tpl_name" style="max-width:240px" placeholder="模板名稱" value="${esc(inputs.industry || '')}"><button class="ghost small" id="tpl_save">存成產業模板</button><span id="tpl_msg" class="msg"></span></div>`;
+      $(key + '_out').innerHTML = `<div class="row"><button class="ghost small" id="${key}_c">複製 Markdown</button><button class="ghost small" id="${key}_d">下載 .md</button><button class="ghost small" id="${key}_p">列印／存成 PDF</button></div>${extra}${key === 'edu' ? eduView(d.text) : key === 'seo' ? seoView(d.text, inputs) : key === 'industry' ? indView(d.text) : '<div class="md">' + md2html(d.text) + '</div>'}`;
+      $(key + '_c').onclick = e => copy(d.text, e.target);
+      $(key + '_d').onclick = () => download(key + '.md', d.text);
+      $(key + '_p').onclick = () => {
+        const w = window.open('', '_blank'); if (!w) { alert('瀏覽器擋住了新視窗，請允許彈出視窗'); return; }
+        w.document.write('<!doctype html><meta charset="utf-8"><title>' + esc(m.name) + '</title><style>body{font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;max-width:820px;margin:24px auto;line-height:1.7;color:#111}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #999;padding:6px 8px;text-align:left;vertical-align:top}h2{border-bottom:1px solid #ccc;padding-bottom:4px}@media print{body{margin:0}}</style><body>' + md2html(d.text) + '</body>');
+        w.document.close(); setTimeout(() => w.print(), 400);
+      };
+      if (key === 'industry') $('tpl_save').onclick = async () => {
+        try {
+          const r = await post('/api/industry/save', {name: $('tpl_name').value, content: d.text});
+          $('tpl_msg').innerHTML = `<span class="ok">已儲存為「${esc(r.name)}」，可在 SEO 等分頁選用</span>`; loadLists();
+        } catch (e) { $('tpl_msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+      };
+     
+    } catch (e) { msg.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+    busy(b, false);
+  };
+}
+
+
+/* ---------- panel 3: knowledge base ---------- */
+function kbPanel() {
+  return `<section class="panel card hidden" data-p="kb">
+    <h2>AI 知識庫建立</h2>
+    <p class="desc">上傳企業文件（txt / md / pdf / docx）或貼上文字，系統會切段並建立索引，同時自動整理成常見問答（FAQ）。</p>
+    <div class="grid">
+      <div><label>知識庫名稱（同名會累加內容）</label><input id="kb_name" placeholder="例：山嵐服飾" list="kb_names"><datalist id="kb_names"></datalist></div>
+      <div><label>上傳檔案</label><input id="kb_file" type="file" accept=".txt,.md,.csv,.pdf,.docx"></div>
+      <div><label>整理 FAQ 使用的模型</label>${modelSelect('kb_faq')}</div>
+      <div class="full"><label>或直接貼上文字</label><textarea id="kb_text" placeholder="貼上商品說明、退換貨規則、營業時間、常見問題…"></textarea></div>
+    </div>
+    <div class="row"><label style="margin:0"><input type="checkbox" id="kb_faq" checked style="width:auto"> 自動整理 FAQ</label>
+      <button id="kb_go">建立／更新知識庫</button></div>
+    <div id="kb_msg" class="msg"></div>
+    <div id="kb_out"></div>
+    <h3 style="margin-top:22px;font-size:15px">已建立的知識庫</h3>
+    <div id="kb_list" class="desc">載入中…</div>
+  </section>`;
+}
+function bindKb() {
+  $('kb_go').onclick = async () => {
+    const b = $('kb_go'), msg = $('kb_msg');
+    const name = $('kb_name').value.trim();
+    if (!name) { msg.innerHTML = '<span class="err">請輸入知識庫名稱</span>'; return; }
+    const fd = new FormData();
+    fd.append('kb_name', name); fd.append('text', $('kb_text').value); fd.append('make_faq', $('kb_faq').checked ? 'true' : 'false');
+    fd.append('model', $('kb_faq_model').value || '');
+    if ($('kb_file').files[0]) fd.append('file', $('kb_file').files[0]);
+    msg.textContent = ''; $('kb_out').innerHTML = ''; busy(b, true);
+    try {
+      const d = await api('/api/kb/upload', {method:'POST', body: fd});
+      msg.innerHTML = `<span class="ok">完成：新增 ${d.added_chunks} 段內容、${d.faq_count} 組 FAQ（知識庫共 ${d.total_chunks} 段）</span>`;
+      if (d.faq_markdown) $('kb_out').innerHTML = '<h3 style="font-size:15px">自動整理的 FAQ</h3><pre style="white-space:pre-wrap;font:inherit">' + esc(d.faq_markdown) + '</pre>';
+      loadLists();
+    } catch (e) { msg.innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+    busy(b, false);
+  };
+}
+
+/* ---------- panel 4: chat ---------- */
+function chatPanel() {
+  return `<section class="panel card hidden" data-p="chat">
+    <h2>AI 客服問答</h2>
+    <p class="desc">依據知識庫內容回答問題，查不到時會請客人聯絡專人，並附上引用的資料來源。</p>
+    <div class="grid" style="max-width:640px;margin-bottom:10px">
+      <div><label>選擇知識庫</label><select id="chat_kb"></select></div>
+      <div><label>使用模型</label>${modelSelect('chat')}</div>
+    </div>
+    <div class="chat" id="chat_log"><div class="bubble a">您好，請問有什麼可以幫您？</div></div>
+    <div class="row"><input id="chat_in" placeholder="輸入問題後按 Enter" style="flex:1"><button id="chat_go">送出</button><button class="ghost" id="chat_clear">清除對話</button></div>
+    <div id="chat_msg" class="msg"></div>
+  </section>`;
+}
+function bindChat() {
+  const send = async () => {
+    const q = $('chat_in').value.trim(), kb = $('chat_kb').value;
+    if (!q) return;
+    if (!kb) { $('chat_msg').innerHTML = '<span class="err">請先到「3 知識庫建立」建立知識庫</span>'; return; }
+    $('chat_msg').textContent = '';
+    const log = $('chat_log');
+    log.insertAdjacentHTML('beforeend', `<div class="bubble u">${esc(q)}</div>`);
+    $('chat_in').value = ''; log.scrollTop = log.scrollHeight; busy($('chat_go'), true, '…');
+    try {
+      const d = await post('/api/chat', {kb_name: kb, question: q, history: chatHistory, model: $('chat_model').value || null});
+      chatHistory.push({role:'user', content:q}, {role:'assistant', content:d.answer});
+      const src = d.sources.length ? '<details><summary>引用來源（' + d.sources.length + '）</summary>' + d.sources.map(s => `[${s.n}] ${esc(s.src)}：${esc(s.text)}…`).join('<br>') + '</details>' : '';
+      log.insertAdjacentHTML('beforeend', `<div class="bubble a">${esc(d.answer)}${src}</div>`);
+     
+    } catch (e) { $('chat_msg').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+    busy($('chat_go'), false); log.scrollTop = log.scrollHeight;
+  };
+  $('chat_go').onclick = send;
+  $('chat_in').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) send(); };
+  $('chat_clear').onclick = () => { chatHistory = []; $('chat_log').innerHTML = '<div class="bubble a">您好，請問有什麼可以幫您？</div>'; };
+}
+
+/* ---------- boot ---------- */
+async function boot() {
+  $('panels').innerHTML = '';
+  try {
+    META = await api('/api/meta');
+  } catch (e) {
+    $('panels').innerHTML = `<div class="card"><span class="err">${esc(e.message)}</span><p class="desc">請在右上角輸入平台密碼後按「登入」。</p></div>`;
+    renderTabs(); return;
+  }
+  if (!META.configured) $('modelTag').textContent = '尚未設定 AI 服務';
+  const tm = META.text_modules;
+  $('panels').innerHTML = plannerPanel() + textPanel('seo', tm.seo) + kbPanel() + chatPanel()
+    + textPanel('edu', tm.edu) + textPanel('industry', tm.industry);
+  bindPlanner(); bindText('seo', tm.seo); bindKb(); bindChat();
+  bindText('edu', tm.edu); bindText('industry', tm.industry);
+  renderTabs(); showPanel();
+}
+$('pwBtn').onclick = () => { sessionStorage.setItem('pw', $('pw').value); boot(); };
+$('pw').onkeydown = e => { if (e.key === 'Enter') $('pwBtn').click(); };
+$('pw').value = sessionStorage.getItem('pw') || '';
+boot();
+</script>
+</body>
+</html>
